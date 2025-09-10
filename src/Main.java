@@ -8,8 +8,8 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Menu menu = new Menu();
-        Aluno aluno = new Aluno(null, null, 0);
-        List listaDeAlunos = new LinkedList();
+
+        List<Aluno> listaDeAlunos = new LinkedList();
         int opcao = 0;
 
         System.out.println("""
@@ -20,10 +20,8 @@ public class Main {
                 *********************************************
                 """);
 
-
-        while (true) {
-            menu.opcaoMenu();
-
+        boolean menuMain = true;
+        while (menuMain) {
             switch (menu.opcaoMenu()) {
                 case 1:
                     System.out.println("""
@@ -37,13 +35,18 @@ public class Main {
                     System.out.println();
                     System.out.print("Digite o nome do aluno: ");
                     String nome = scanner.nextLine();
+
                     System.out.print("Digite a matricula do aluno: ");
                     int matricula = scanner.nextInt();
+                    scanner.nextLine();
+
                     System.out.print("Digite o curso do aluno: ");
                     String curso = scanner.nextLine();
 
-                    aluno = new Aluno(nome, curso, matricula);
+                    Aluno aluno = new Aluno(nome, matricula, curso);
                     listaDeAlunos.add(aluno);
+                    System.out.println("Aluno adicionado com sucesso!");
+                    System.out.println();
                     continue;
 
                 case 2:
@@ -55,8 +58,14 @@ public class Main {
                             ********************
                             """);
                     System.out.println();
-                    System.out.println(listaDeAlunos.toString());
-                    continue;
+                    for (Aluno a : listaDeAlunos) {
+                        System.out.println("Aluno: "+a.getNome());
+                        System.out.println("Curso: "+a.getCurso());
+                        System.out.println("Matrícula: "+a.getMatricula());
+                        System.out.println();
+                    }
+                    System.out.println();
+                    break;
 
                 case 3:
                     System.out.println("""
@@ -71,14 +80,22 @@ public class Main {
                     System.out.print("Digite o número da matrícula que você deseja pesquisar: ");
                     int pesquisa = scanner.nextInt();
 
-                    for (Object Pesquisa : listaDeAlunos) {
-                        if(aluno.getMatricula() == pesquisa) {
-                            System.out.println("Nome: " + aluno.getNome());
-                            System.out.println("Curso: " + aluno.getCurso());
-                            System.out.println("Matrícula: " + aluno.getMatricula());
+                    boolean encontrado = false;
+                    for (Aluno a: listaDeAlunos) {
+                        if(a.getMatricula() == pesquisa) {
+                            System.out.println("Nome: " + a.getNome());
+                            System.out.println("Curso: " + a.getCurso());
+                            System.out.println("Matrícula: " + a.getMatricula());
+                            System.out.println();
+                            encontrado = true;
+                            break;
                         }
                     }
-                    continue;
+                    if (!encontrado) {
+                        System.out.println("Aluno não encontrado!");
+                        System.out.println();
+                    }
+                    break;
                 case 4:
                     System.out.println("""
                                 ******************
@@ -90,26 +107,34 @@ public class Main {
                     System.out.println();
                     System.out.print("Digite a matrícula do aluno que você deseja remover: ");
                     int remover = scanner.nextInt();
+                    scanner.nextLine();
 
-                    for (Object Remover : listaDeAlunos) {
-                        if (aluno.getMatricula() == remover) {
-                            System.out.println("Nome: " + aluno.getNome());
-                            System.out.println("Curso: " + aluno.getCurso());
-                            System.out.println("Matrícula: " + aluno.getMatricula());
+                    Aluno alunoRemover = null;
+                    for (Aluno a : listaDeAlunos) {
+                        if (a.getMatricula() == remover) {
+                            System.out.println("Nome: " + a.getNome());
+                            System.out.println("Curso: " + a.getCurso());
+                            System.out.println("Matrícula: " + a.getMatricula());
 
                             System.out.println();
                             System.out.println("Você deseja remover esse aluno? sim/nao");
                             String resp = scanner.nextLine();
 
-                            if (resp.equals("sim")) {
-                                listaDeAlunos.remove(Remover);
-                            } else {
-                                System.out.println("Voltando a aplicação");
+                            if (resp.equalsIgnoreCase("sim")) {
+                                alunoRemover = a;
                             }
+                            break;
                         }
 
                     }
-                    continue;
+                    if (alunoRemover != null) {
+                        listaDeAlunos.remove(alunoRemover);
+                        System.out.println("Aluno Removido Com Sucesso!");
+                        System.out.println();
+                    } else {
+                        System.out.println("Nenhum aluno removido!");
+                    }
+                    break;
                 case 5:
                     System.out.println("""
                             ***********
@@ -118,6 +143,7 @@ public class Main {
                     
                             ***********
                             """);
+                    menuMain = false;
                     break;
             }
         }

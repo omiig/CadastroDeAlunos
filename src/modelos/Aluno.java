@@ -6,10 +6,10 @@ public class Aluno {
     private String curso;
 
 
-    public Aluno(String nome, String curso, int matricula) {
+    public Aluno(String nome, int matricula, String curso) {
         this.nome = nome;
-        this.curso = curso;
         this.matricula = matricula;
+        this.curso = curso;
     }
 
     public String getNome() {

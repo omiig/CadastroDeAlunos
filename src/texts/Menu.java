@@ -20,7 +20,7 @@ public class Menu {
         opcao = scanner.nextInt();
 
         if (opcao < 1 || opcao > 5) {
-            while (opcao < 1 || opcao > 5) {
+
                 System.out.println("Operação não reconhecida. Tente novamente!");
 
                 System.out.println("""
@@ -33,13 +33,8 @@ public class Menu {
 
                 opcao = scanner.nextInt();
 
-                if (opcao > 0 && opcao <= 5) {
-                    break;
-                }
-            }
 
         }
-
         return opcao;
     }
 }
